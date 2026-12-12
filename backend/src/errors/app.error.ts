@@ -1,16 +1,23 @@
-/**
- * An expected, client-facing error: a known HTTP status, a stable
- * machine-readable code, and a message that is safe to show to clients.
- * Services and handlers throw this; the error middleware formats it.
- */
+export type ErrorDetail = {
+  field: string;
+  message: string;
+};
+
 export class AppError extends Error {
   readonly statusCode: number;
   readonly code: string;
+  readonly details: ErrorDetail[] | undefined;
 
-  constructor(statusCode: number, code: string, message: string) {
+  constructor(
+    statusCode: number,
+    code: string,
+    message: string,
+    details?: ErrorDetail[],
+  ) {
     super(message);
     this.name = "AppError";
     this.statusCode = statusCode;
     this.code = code;
+    this.details = details;
   }
 }

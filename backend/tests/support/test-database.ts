@@ -14,5 +14,5 @@ export async function resetDatabase(): Promise<void> {
     );
   }
 
-  await prisma.$executeRaw`TRUNCATE TABLE events, users CASCADE`;
+  await prisma.$executeRaw`TRUNCATE TABLE bookings, events, users CASCADE`;
 }

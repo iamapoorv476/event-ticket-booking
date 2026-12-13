@@ -22,3 +22,19 @@ model User {
 
   @@map("users")
 }
+
+model Event {
+  id               String   @id @default(uuid()) @db.Uuid
+  code             String   @unique @db.VarChar(50)
+  name             String   @db.VarChar(200)
+  venue            String   @db.VarChar(200)
+  category         String   @db.VarChar(100)
+  startsAt         DateTime @map("starts_at") @db.Timestamptz(3)
+  ticketPricePaise Int      @map("ticket_price_paise")
+  seatsAvailable   Int      @map("seats_available")
+  createdAt        DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt        DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([startsAt])
+  @@map("events")
+}

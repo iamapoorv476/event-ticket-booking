@@ -2,11 +2,6 @@ import { prisma } from "../../src/database/prisma.client";
 
 const TEST_DATABASE_NAME = "ticket_booking_test";
 
-/**
- * Empties all tables before each test.
- * Refuses to run unless connected to exactly the test database, so a
- * misconfigured environment can never wipe development data.
- */
 export async function resetDatabase(): Promise<void> {
   const rows = await prisma.$queryRaw<Array<{ current_database: string }>>`
     SELECT current_database()
@@ -19,5 +14,5 @@ export async function resetDatabase(): Promise<void> {
     );
   }
 
-  await prisma.$executeRaw`TRUNCATE TABLE users CASCADE`;
+  await prisma.$executeRaw`TRUNCATE TABLE events, users CASCADE`;
 }

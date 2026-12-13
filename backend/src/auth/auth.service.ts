@@ -1,4 +1,5 @@
 import { prisma } from "../database/prisma.client";
+import { prismaErrorCode } from "../database/prisma.errors";
 import { AppError } from "../errors/app.error";
 import type { LoginInput, RegisterInput } from "./auth.validation";
 import { hashPassword, verifyPassword } from "./password.service";
@@ -17,15 +18,6 @@ export type AuthResult = {
   token: string;
 };
 
-function isUniqueConstraintViolation(error: unknown): boolean {
-  return (
-    typeof error === "object" &&
-    error !== null &&
-    "code" in error &&
-    error.code === "P2002"
-  );
-}
-
 function toAuthResult(user: PublicUser): AuthResult {
   return {
     user: { id: user.id, name: user.name, email: user.email, role: user.role },
@@ -43,7 +35,7 @@ export async function registerUser(input: RegisterInput): Promise<AuthResult> {
     return toAuthResult(user);
   } catch (error) {
     
-    if (isUniqueConstraintViolation(error)) {
+    if (prismaErrorCode(error) === "P2002") {
       throw new AppError(
         409,
         "EMAIL_ALREADY_REGISTERED",

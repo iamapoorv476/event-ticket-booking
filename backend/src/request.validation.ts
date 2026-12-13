@@ -1,6 +1,8 @@
-import type { z } from "zod";
+import { z } from "zod";
 import { AppError } from "./errors/app.error";
 import type { ErrorDetail } from "./errors/app.error";
+
+const uuidSchema = z.uuid();
 
 function toErrorDetails(error: z.ZodError): ErrorDetail[] {
   return error.issues.map((issue) => {
@@ -26,4 +28,8 @@ export function validateRequestBody<Schema extends z.ZodType>(
     );
   }
   return result.data;
+}
+
+export function isValidUuid(value: string): boolean {
+  return uuidSchema.safeParse(value).success;
 }
